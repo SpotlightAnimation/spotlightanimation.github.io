@@ -90,3 +90,7 @@
 
 /* Brief black transition between SYSTEM OS and the visual novel */
 .black-transition{position:fixed;inset:0;z-index:60;background:#000;opacity:1;}
+
+/* Opening character animation: first full pass, then loop from frame 18. */
+.opening-sprite{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,720px);height:min(82vh,1280px);object-fit:contain;pointer-events:none;}
+@media(max-width:650px){.opening-sprite{width:100vw;height:76vh;}}
