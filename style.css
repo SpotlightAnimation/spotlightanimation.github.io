@@ -18,8 +18,8 @@
 .system-screen{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-start;justify-content:flex-start;overflow:hidden;background:radial-gradient(ellipse at 18% 22%,#172b39 0%,#0a111b 48%,#05080e 100%);color:#c7e5f4;font-family:"Courier New",monospace;padding:clamp(24px,5vw,64px)}
 .system-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 2px,#7ac7ef22 3px 4px)}
 .system-content{position:relative;z-index:2;width:min(720px,100%);text-align:left}
-.system-star{position:absolute;z-index:2;top:clamp(18px,3vw,34px);left:clamp(20px,4vw,48px);width:clamp(76px,11vw,118px);height:auto;filter:drop-shadow(0 0 12px #159eea88) drop-shadow(0 0 30px #0871c566);animation:systemStarSpin 8s linear infinite,systemStarAppear .35s ease .05s both;transform-origin:center}\n.system-star svg{display:block;width:100%;height:auto}
-@keyframes systemStarSpin{to{transform:rotate(360deg)}}\n@keyframes systemStarAppear{from{opacity:0;scale:.65}to{opacity:1;scale:1}}
+.system-star{position:absolute;z-index:2;top:clamp(18px,3vw,34px);left:clamp(20px,4vw,48px);width:clamp(76px,11vw,118px);height:auto;filter:drop-shadow(0 0 12px #159eea88) drop-shadow(0 0 30px #0871c566);animation:systemStarSpin 12s linear infinite,systemStarAppear .35s ease .05s both;transform-origin:50% 50%;}\n.system-star svg{display:block;width:100%;height:auto}
+@keyframes systemStarSpin{to{transform:rotate(360deg)}}\n@keyframes systemStarAppear{from{opacity:0}to{opacity:1}}
 .system-heading{margin-top:clamp(95px,15vh,145px);font-size:clamp(21px,4vw,34px);font-weight:bold;letter-spacing:1px;color:#d9f3ff;text-shadow:0 0 18px #65c9f577}
 .system-divider{height:1px;width:min(560px,100%);margin:24px 0;background:linear-gradient(90deg,#78d6ffbb,transparent)}
 .system-specs{display:grid;gap:14px;font-size:clamp(15px,2.2vw,20px);color:#a9d8ec}
@@ -81,3 +81,8 @@
 .system-star{
   filter:drop-shadow(0 0 10px #39e76555)!important;
 }
+
+/* Keep the emblem rotating around its exact visual center. */
+.system-star{transform-origin:50% 50%!important;}
+.system-star svg{transform:none!important;transform-origin:50% 50%;}
+@keyframes systemStarAppear{from{opacity:0}to{opacity:1}}
