@@ -14,7 +14,8 @@ $("new").onclick=start;$("continue").onclick=()=>{if(restore()){ui.title.classLi
 function showSystem(){ui.boot.classList.add("hidden");ui.system.classList.remove("hidden");ui.system.style.display="flex";ui.system.querySelectorAll(".system-reveal").forEach((el,i)=>{el.style.animationDelay=(0.12+i*0.22)+"s"});updateSystemClock()}
 function updateSystemClock(){const d=new Date();$("system-time").textContent=d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
 setInterval(updateSystemClock,1000);
-$("system-enter").onclick=start;
+let launching=false;
+$("system-enter").onclick=()=>{if(launching)return;launching=true;ui.system.classList.add("hidden");const screen=$("black-transition");screen.classList.remove("hidden");setTimeout(()=>{screen.classList.add("hidden");start();launching=false},2200)};
 const bootStarted=Date.now(),bootDuration=5000,bar=$("boot-progress"),pct=$("boot-percent"),status=$("boot-status");
 const bootTimer=setInterval(()=>{const elapsed=Date.now()-bootStarted,progress=Math.min(100,elapsed/bootDuration*100);bar.style.width=progress+"%";pct.textContent=String(Math.floor(progress)).padStart(2,"0")+"%";if(progress>=100){clearInterval(bootTimer);status.textContent="ACCESS GRANTED";setTimeout(showSystem,120)}},40);
 })();
