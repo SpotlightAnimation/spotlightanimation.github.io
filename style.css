@@ -32,3 +32,7 @@
 .system-reveal{opacity:0;transform:translateY(7px);animation:systemReveal .35s ease forwards}
 @keyframes systemReveal{to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.system-screen{padding:22px}.system-star{left:22px;top:20px}.system-heading{margin-top:110px}.system-time{right:18px;bottom:18px}}
+
+/* Explicit visibility states for the post-boot OS panel */
+.system-screen.hidden{display:none!important}
+.system-screen:not(.hidden){display:flex!important}
