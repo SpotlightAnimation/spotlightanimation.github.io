@@ -1,7 +1,13 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17121d"><title>SPOTLIGHT — Visual Novel</title><link rel="stylesheet" href="style.css"></head>
 <body><main id="app">
-<section id="title" class="title"><div class="glow"></div><p class="eyebrow">SPOTLIGHT ANIMATION PRESENTS</p><h1>SPOTLIGHT<span>.</span></h1><p class="sub">A VISUAL NOVEL EXPERIENCE</p><nav><button id="new" class="primary">Новая игра</button><button id="continue">Продолжить</button><button id="settings-title">Настройки</button></nav><small>Небольшая история только начинается</small></section>
+<section id="boot" class="boot-screen" aria-label="Загрузка Starr Crop">
+<div class="boot-noise"></div><div class="terminal">
+<div class="terminal-top"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><span class="terminal-caption">STARR CROP // SECURE TERMINAL</span><span class="terminal-version">v.04.27</span></div>
+<div class="terminal-body"><div class="terminal-brand">STARR <span>CROP</span></div><div class="terminal-tag">STARR PARK SYSTEMS • INTERNAL ACCESS</div>
+<div class="terminal-rule"></div><div id="boot-log" class="boot-log"><p><i>[ OK ]</i> Initializing Starr Crop environment...</p><p><i>[ OK ]</i> Establishing secure connection</p><p><i>[ .. ]</i> Loading visual novel interface<span class="cursor">_</span></p></div>
+<div class="boot-progress-head"><span id="boot-status">SYSTEM INITIALIZATION</span><span id="boot-percent">00%</span></div><div class="boot-track"><div id="boot-progress" class="boot-progress"></div></div><div class="boot-footer"><span>PLEASE WAIT</span><span>DO NOT CLOSE THIS WINDOW</span></div></div></div>
+<div class="boot-copyright">STARR CROP CORPORATION © 2026</div></section>
 <section id="game" class="game hidden"><div id="bg" class="background dusk"><div class="window-light"></div></div><header><button id="home" title="Главное меню">⌂</button><div><button id="history-open" title="История">▤</button><button id="save" title="Сохранить">↓</button><button id="load" title="Загрузить">↑</button><button id="settings-game" title="Настройки">⚙</button></div></header>
 <div id="sprite" class="sprite hidden"><div class="sprite-shape"></div></div>
 <section class="dialogue"><div class="dialogue-head"><b id="speaker"></b><span id="counter"></span></div><p id="line"></p><div id="choices" class="choices hidden"></div><footer><span id="hint">Нажмите, чтобы продолжить · Space</span><button id="next" aria-label="Продолжить">⌄</button></footer></section>
